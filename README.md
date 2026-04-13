@@ -15,3 +15,13 @@ Web ini dikembangkan dengan memadukan desain visual yang modern dan kode yang ri
 * **Desain Antarmuka:** [Canva](https://www.canva.com) (Digunakan untuk perancangan UI/UX dan desain layout tampilan).
 * **Frontend:** HTML & CSS.
 * **Logika Web:** JavaScript.
+
+## Cara menjalankan
+* Unduh file index, style, dan script.
+* Pastikan ketiga file berada di tempat yang sama (satu folder) atau setidaknya tidak berantakan.
+* Tekan index dan anda akan dialihkan ke browser.
+* Task tracker bisa digunakan.
+
+## Tampilan
+<img width="960" height="540" alt="image" src="https://github.com/user-attachments/assets/288f9b4a-2e7a-4fd0-a196-743551671ae5" />
+
