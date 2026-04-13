@@ -1,6 +1,5 @@
 let tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
 
-// Track which sections are open (both start open)
 let sectionOpen = { active: true, done: true };
 
 
@@ -41,7 +40,7 @@ function addTask() {
   }
 
   const task = {
-    id:       Date.now().toString(), // simple unique id
+    id:       Date.now().toString(),
     name,
     subject,
     deadline,
@@ -79,9 +78,17 @@ function deleteTask(id) {
 
 function toggleSection(section) {
   sectionOpen[section] = !sectionOpen[section];
+  toggleSectionUI(section);
+}
 
+function syncSectionToggleUI() {
+  ['active', 'done'].forEach(section => toggleSectionUI(section));
+}
+
+function toggleSectionUI(section) {
   const list = document.getElementById('list-' + section);
   const icon = document.getElementById('toggle-icon-' + section);
+  if (!list || !icon) return;
 
   if (sectionOpen[section]) {
     list.classList.remove('collapsed');
@@ -91,7 +98,6 @@ function toggleSection(section) {
     icon.textContent = '🌷';
   }
 }
-
 
 function buildTaskCard(task) {
   const days  = task.deadline ? getDaysLeft(task.deadline) : null;
@@ -171,4 +177,5 @@ function render() {
   document.getElementById('count-remaining').textContent = countRemaining;
   document.getElementById('count-done').textContent      = countDone;
 }
+syncSectionToggleUI();
 render();
