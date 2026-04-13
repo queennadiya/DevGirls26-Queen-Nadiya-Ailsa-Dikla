@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="page">
+
+    <div class="title-box">
+      <h1>Task Tracker</h1>
+    </div>
+
+    <div class="overview">
+      <div class="stat">
+        <div class="stat-num" id="count-today">0</div>
+        <div class="stat-label">Due today</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="count-remaining">0</div>
+        <div class="stat-label">Remaining</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="count-done">0</div>
+        <div class="stat-label">Done</div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="form-row">
+        <input type="text" id="input-name" placeholder="Assignment name" />
+      </div>
+      <div class="form-row two-col">
+   
+        <select id="input-subject">
+          <option value="">Subject</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Programming">Programming</option>
+          <option value="English">English</option>
+          <option value="Pancasila">Pancasila</option>
+          <option value="Data System">Data System</option>
+          <option value="Algorithm">Algorithm</option>
+        </select>
+
+        <input type="date" id="input-deadline" />
+      </div>
+      <button class="btn-add" onclick="addTask()">+ Add</button>
+    </div>
+
+    <button class="section-toggle" onclick="toggleSection('active')">
+      Active <span id="toggle-icon-active">▾</span>
+    </button>
+
+    <div class="task-list" id="list-active"></div>
+
+    <button class="section-toggle" onclick="toggleSection('done')">
+      Done <span id="toggle-icon-done">▾</span>
+    </button>
+
+    <div class="task-list" id="list-done"></div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

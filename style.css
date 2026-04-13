@@ -1,0 +1,257 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #a8d5c2;
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+.page {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.title-box {
+  background: #edeee5; 
+  border-radius: 20px;
+  padding: 18px 28px;
+  display: inline-block;
+  align-self: flex-start;
+}
+
+.title-box h1 {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 2rem;
+  color: #c47f7f; 
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.overview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.stat {
+  background: #edeee5;
+  border-radius: 20px;
+  padding: 14px 16px;
+  text-align: center;
+}
+
+.stat-num {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #c47f7f;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #8a9e96;
+  margin-top: 2px;
+}
+
+.form-card {
+  background: #dceee7; 
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-row {
+  display: flex;
+}
+
+.form-row.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+input[type="text"],
+input[type="date"],
+select {
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 14px;
+  background: #edeee5;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: #4a6358;
+  outline: none;
+  appearance: none; 
+}
+
+input::placeholder {
+  color: #b0c4bb;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+.btn-add {
+  background: #c47f7f; 
+  color: white;
+  border: none;
+  border-radius: 14px;
+  padding: 12px 24px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background 0.15s;
+}
+
+.btn-add:hover {
+  background: #b56e6e;
+}
+
+.section-toggle {
+  background: #c47f7f;
+  color: white;
+  border: none;
+  border-radius: 14px;
+  padding: 10px 22px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background 0.15s;
+}
+
+.section-toggle:hover {
+  background: #b56e6e;
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.task-list.collapsed {
+  display: none;
+}
+
+.task {
+  background: #dceee7;
+  border-radius: 18px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: slideIn 0.18s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.task input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: #c47f7f;
+}
+
+.task-body {
+  flex: 1;
+  min-width: 0; 
+}
+
+.task-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #3d5a4f;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.task.done .task-name {
+  text-decoration: line-through;
+  color: #9ab8ae;
+}
+
+.task-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  font-size: 11px;
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: #c8e0d7;
+  color: #4a6a5e;
+  font-weight: 500;
+}
+
+.deadline {
+  font-size: 12px;
+  color: #7aa898;
+}
+
+.deadline.red    { color: #c47f7f; font-weight: 500; }
+.deadline.yellow { color: #b89060; font-weight: 500; }
+.deadline.green  { color: #6a9e86; }
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot.green  { background: #6a9e86; }
+.dot.yellow { background: #c9a55a; }
+.dot.red    { background: #c47f7f; }
+
+.del-btn {
+  background: none;
+  border: none;
+  color: #a8c4ba;
+  font-size: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 2px 6px;
+  border-radius: 8px;
+  line-height: 1;
+  transition: color 0.15s, background 0.15s;
+}
+
+.del-btn:hover {
+  color: #c47f7f;
+  background: #c8e0d7;
+}
+
+.empty-msg {
+  font-size: 13px;
+  color: #9ab8ae;
+  padding: 8px 4px;
+  font-style: italic;
+}
